@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nodejs-worker
+spec:
+  replicas: {{ .Values.worker.replicas }}
+  selector:
+    matchLabels:
+      app: nodejs-worker
+  template:
+    metadata:
+      labels:
+        app: nodejs-worker
+    spec:
+      containers:
+        - name: nodejs-worker
+          image: {{ .Values.worker.image }}
+          env:
+            - name: RABBITMQ_URL
+              value: "amqp://guest:guest@rabbitmq:5672"
+          resources:
+{{- toYaml .Values.worker.resources | nindent 12 }}

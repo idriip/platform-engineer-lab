@@ -1,0 +1,7 @@
+apiVersion: wwt.io/v1
+kind: PlatformApp
+metadata:
+  name: sample-platform-app
+spec:
+  image: nginx:alpine
+  replicas: 1

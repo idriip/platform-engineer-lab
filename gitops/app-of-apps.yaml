@@ -1,0 +1,18 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: wwt-platform-app-of-apps
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/your-user/wwt-platform-lab.git
+    targetRevision: main
+    path: gitops/argo-apps
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: wwt-platform
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true

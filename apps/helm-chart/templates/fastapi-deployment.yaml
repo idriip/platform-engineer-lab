@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fastapi-app
+spec:
+  replicas: {{ .Values.fastapi.replicas }}
+  selector:
+    matchLabels:
+      app: fastapi-app
+  template:
+    metadata:
+      labels:
+        app: fastapi-app
+    spec:
+      containers:
+        - name: fastapi-app
+          image: {{ .Values.fastapi.image }}
+          ports:
+            - containerPort: 8000
+          env:
+            - name: MONGO_URI
+              value: "mongodb://mongo:27017/wwt"
+            - name: RABBITMQ_HOST
+              value: "rabbitmq"
+            - name: POSTGRES_HOST
+              value: "postgresql"
+            - name: SOLR_URL
+              value: "http://solr:8983/solr"
+          resources:
+{{- toYaml .Values.fastapi.resources | nindent 12 }}

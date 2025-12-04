@@ -1,0 +1,22 @@
+fastapi:
+  image: "ghcr.io/your-user/fastapi-app:latest"
+  replicas: 2
+  resources:
+    limits:
+      cpu: "500m"
+      memory: "256Mi"
+  service:
+    type: ClusterIP
+    port: 8000
+
+worker:
+  image: "ghcr.io/your-user/nodejs-worker:latest"
+  replicas: 1
+  resources:
+    limits:
+      cpu: "300m"
+      memory: "256Mi"
+
+ingress:
+  enabled: true
+  host: "fastapi.local"
